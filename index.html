@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>بحث أفلام - بار بسيط</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (أيقونات) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+* {
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      background: #000000; /* أسود خالص */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    /* حاوية صغيرة جداً وبسيطة */
+    .search-container {
+      width: 100%;
+      max-width: 620px;
+      background: transparent;
+    }
+
+    /* نموذج البحث */
+    .search-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      align-items: center;
+    }
+
+    /* حقل الإدخال مع أيقونة */
+    .input-wrapper {
+      position: relative;
+      width: 100%;
+    }
+
+    .input-wrapper i {
+      position: absolute;
+      right: 1.2rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 1.1rem;
+      color: #aaaaaa;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 1rem 3rem 1rem 1.2rem;
+      font-size: 1.05rem;
+      font-weight: 500;
+      font-family: 'Inter', sans-serif;
+      background: #0c0c0c;
+      border: 1.5px solid #333333;
+      border-radius: 3rem;
+      color: #ffffff;
+      outline: none;
+      transition: all 0.2s ease;
+    }
+
+    .search-input::placeholder {
+      color: #6b6b6b;
+      font-weight: 400;
+      font-size: 0.95rem;
+    }
+
+    .search-input:focus {
+      border-color: #c0c0c0;
+      box-shadow: 0 0 0 3px rgba(192, 192, 192, 0.2);
+      background: #121212;
+    }
+
+    /* مجموعة الأزرار */
+    .buttons-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      width: 100%;
+    }
+
+    /* زر البحث - فضي على خلفية سوداء */
+    .btn-search {
+      background: #1a1a1a;
+      border: 1px solid #a0a0a0;
+      padding: 0.75rem 1.8rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      font-family: 'Inter', sans-serif;
+      color: #f0f0f0;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+    }
+
+    .btn-search i {
+      font-size: 0.9rem;
+      color: #c0c0c0;
+    }
+
+    .btn-search:hover {
+      background: #2a2a2a;
+      border-color: #ffffff;
+      transform: scale(1.02);
+    }
+
+    /* زر الاقتراح العشوائي */
+    .btn-random {
+      background: #111111;
+      border: 1px solid #4a4a4a;
+      padding: 0.75rem 1.8rem;
+      border-radius: 3rem;
+      font-weight: 500;
+      font-size: 0.9rem;
+      font-family: 'Inter', sans-serif;
+      color: #dddddd;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-random i {
+      color: #b0b0b0;
+      font-size: 0.9rem;
+    }
+
+    .btn-random:hover {
+      background: #222222;
+      border-color: #b0b0b0;
+      transform: translateY(-2px);
+    }
+
+    /* تأثير اهتزاز للحقل الفارغ */
+    .shake {
+      animation: shakeAnim 0.3s ease-in-out 0s 2;
+    }
+
+    @keyframes shakeAnim {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="search-container">
+  <form id="movieSearchForm" class="search-form">
+    <div class="input-wrapper">
+      <i class="fas fa-search"></i>
+      <input type="text" id="movieQuery" class="search-input" 
+             placeholder="ابحث عن فيلم أو مسلسل ..." 
+             autocomplete="off" autofocus>
+    </div>
+    <div class="buttons-group">
+      <button type="submit" class="btn-search">
+        <i class="fas fa-arrow-right"></i> بحث
+      </button>
+      <button type="button" id="randomBtn" class="btn-random">
+        <i class="fas fa-dice-d6"></i> اقتراح عشوائي
+      </button>
+    </div>
+  </form>
+</div>
+
+<script>
+  (function() {
+    const form = document.getElementById('movieSearchForm');
+    const input = document.getElementById('movieQuery');
+    const randomButton = document.getElementById('randomBtn');
+
+    // قائمة بأسماء أفلام ومسلسلات متنوعة (للتجربة العشوائية)
+    const suggestions = [
+      "Inception", "Game of Thrones", "Breaking Bad", "The Dark Knight",
+      "Interstellar", "Parasite", "Stranger Things", "The Witcher",
+      "Pulp Fiction", "The Godfather", "Sherlock", "Friends",
+      "Joker", "Oppenheimer", "Squid Game", "The Last of Us"
+    ];
+
+    // تنظيف النص من المسافات الزائدة
+    function cleanQuery(raw) {
+      return raw.trim().replace(/\s+/g, ' ');
+    }
+
+    // بناء رابط IMDb دون أي نصوص ظاهرة
+    function buildImdbUrl(query) {
+      if (!query.trim()) return null;
+      const encoded = encodeURIComponent(query.trim());
+      return `https://www.imdb.com/find/?s=tt&q=${encoded}&ref_=fn_nv_srb_sm`;
+    }
+
+    // دالة البحث والتوجيه
+    function performSearch() {
+      let raw = input.value;
+      const cleaned = cleanQuery(raw);
+      
+      if (cleaned === "") {
+        // اهتزاز وتحذير بسيط
+        input.classList.add('shake');
+        setTimeout(() => {
+          input.classList.remove('shake');
+        }, 400);
+        const originalPlaceholder = input.getAttribute('placeholder');
+        input.placeholder = "⚠️ الرجاء كتابة اسم الفيلم!";
+        setTimeout(() => {
+          input.placeholder = originalPlaceholder;
+        }, 1500);
+        input.focus();
+        return;
+      }
+      
+      const url = buildImdbUrl(cleaned);
+      if (url) {
+        window.location.href = url;
+      }
+    }
+
+    // حدث إرسال النموذج
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      performSearch();
+    });
+
+    // دعم الضغط على Enter في الحقل
+    input.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        performSearch();
+      }
+    });
+
+    // زر الاقتراح العشوائي: يملأ الحقل بقيمة ويبحث مباشرة
+    randomButton.addEventListener('click', () => {
+      const randomIndex = Math.floor(Math.random() * suggestions.length);
+      const randomTitle = suggestions[randomIndex];
+      input.value = randomTitle;
+      // وميض خفيف كتأثير بصري
+      input.style.backgroundColor = "#2a2a2a";
+      setTimeout(() => {
+        input.style.backgroundColor = "";
+      }, 150);
+      performSearch();  // بحث فوري
+    });
+
+    // تركيز تلقائي
+    input.focus();
+  })();
+</script>
+</body>
+</html>
