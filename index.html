@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-  <title>بحث أفلام - بار بسيط</title>
+  <title>بحث أفلام - Orxa</title>
   <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap" rel="stylesheet">
   <!-- Font Awesome 6 (أيقونات) -->
@@ -14,7 +14,7 @@
       padding: 0;
       box-sizing: border-box;
     }
-* {
+    * {
       -webkit-tap-highlight-color: transparent;
     }
     body {
@@ -189,24 +189,50 @@
     const input = document.getElementById('movieQuery');
     const randomButton = document.getElementById('randomBtn');
 
-    // قائمة بأسماء أفلام ومسلسلات متنوعة (للتجربة العشوائية)
+    // قائمة بأسماء أفلام ومسلسلات عربية متنوعة (للتجربة العشوائية)
     const suggestions = [
-      "Inception", "Game of Thrones", "Breaking Bad", "The Dark Knight",
-      "Interstellar", "Parasite", "Stranger Things", "The Witcher",
-      "Pulp Fiction", "The Godfather", "Sherlock", "Friends",
-      "Joker", "Oppenheimer", "Squid Game", "The Last of Us"
-    ];
+  // أفلام ومسلسلات عربية
+  "الممر", "الخلية", "ولاد رزق", "الفيل الأزرق", "حرب كرموز",
+  "الجزيرة", "إبراهيم الأبيض", "تيتانيك", "المصارع", "العراب",
+  "صراع العروش", "بريكينج باد", "لا مفر", "السرب", "أولاد رزق 2",
+  "الكنز", "البدلة", "تصبح على خير", "من 30 سنة", "شد أجزاء",
+  "الهرم الرابع", "كازابلانكا", "عسل أسود", "طيور الظلام", "الإرهاب والكباب",
+  "ساعة ونص", "بحب السيما", "همام في أمستردام", "صعيدي في الجامعة الأمريكية", "الناظر",
+  "افريكانو", "جاي في السريع", "أبو علي", "ملاكي إسكندرية", "السفارة في العمارة",
+  "الرهينة", "المصلحة", "الريس عمر حرب", "كيرة والجن", "العميل صفر",
+  
+  // أفلام أجنبية مشهورة
+  "Inception", "The Dark Knight", "Interstellar", "Parasite", "Joker",
+  "Oppenheimer", "Pulp Fiction", "The Godfather", "Fight Club", "Forrest Gump",
+  "The Matrix", "Gladiator", "The Shawshank Redemption", "The Silence of the Lambs", "Se7en",
+  "Goodfellas", "Schindler's List", "The Lord of the Rings", "Star Wars", "Back to the Future",
+  "Jurassic Park", "Avatar", "Avengers: Endgame", "Spider-Man: No Way Home", "Top Gun: Maverick",
+  "The Wolf of Wall Street", "Django Unchained", "Inglourious Basterds", "The Prestige", "Memento",
+  "Whiplash", "La La Land", "A Beautiful Mind", "The Departed", "The Green Mile",
+  "Saving Private Ryan", "American Psycho", "The Truman Show", "Eternal Sunshine of the Spotless Mind", "Requiem for a Dream",
+  "The Grand Budapest Hotel", "Mad Max: Fury Road", "Blade Runner 2049", "Dune", "Everything Everywhere All at Once",
+  
+  // مسلسلات أجنبية مشهورة
+  "Game of Thrones", "Breaking Bad", "Stranger Things", "The Witcher", "Sherlock",
+  "Friends", "The Last of Us", "The Office", "Chernobyl", "Band of Brothers",
+  "True Detective", "Fargo", "Westworld", "The Mandalorian", "Peaky Blinders",
+  "Dark", "Money Heist", "Black Mirror", "The Crown", "Narcos",
+  "Better Call Saul", "The Walking Dead", "Vikings", "The Boys", "House of the Dragon",
+  "Dexter", "Prison Break", "Lost", "The Sopranos", "Twin Peaks",
+  "Mr. Robot", "Mindhunter", "Ozark", "Succession", "Euphoria",
+  "The Handmaid's Tale", "Squid Game", "Arcane", "Rick and Morty", "Attack on Titan"
+];
 
     // تنظيف النص من المسافات الزائدة
     function cleanQuery(raw) {
       return raw.trim().replace(/\s+/g, ' ');
     }
 
-    // بناء رابط IMDb دون أي نصوص ظاهرة
-    function buildImdbUrl(query) {
+    // بناء رابط Orxa بدلاً من IMDb
+    function buildOrxaUrl(query) {
       if (!query.trim()) return null;
       const encoded = encodeURIComponent(query.trim());
-      return `https://www.imdb.com/find/?s=tt&q=${encoded}&ref_=fn_nv_srb_sm`;
+      return `https://orxa.vercel.app/search?q=${encoded}`;
     }
 
     // دالة البحث والتوجيه
@@ -229,7 +255,7 @@
         return;
       }
       
-      const url = buildImdbUrl(cleaned);
+      const url = buildOrxaUrl(cleaned);
       if (url) {
         window.location.href = url;
       }
